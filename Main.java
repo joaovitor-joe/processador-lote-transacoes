@@ -15,6 +15,8 @@ public class Main {
         int falhasInvalidas = 0;
         double totalAprovado = 0.0;
         boolean encerradoPorEmergencia = false;
+        final double TETO_APROVACAO = 5000.0;
+        final int MAX_FALHAS = 3;
 
         for (int i = 1; i <= limiteTransacoes; i++) {
 
@@ -31,8 +33,9 @@ public class Main {
             } else if (valor < 0.0) {
                 falhasInvalidas++;
 
-                if (falhasInvalidas == 3) {
+                if (falhasInvalidas == MAX_FALHAS) {
                     encerradoPorEmergencia = true;
+                    System.out.println("Bloqueio por excesso de transações inválidas!");
                     break;
                 }
 
@@ -43,7 +46,7 @@ public class Main {
                 totalAprovado += valor;
             }
 
-            if (totalAprovado >= 5000.0) {
+            if (totalAprovado >= TETO_APROVACAO) {
                 System.out.println("Teto atingido!");
                 break;
             }
