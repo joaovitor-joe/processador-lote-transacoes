@@ -16,44 +16,45 @@ public class Main {
         double totalAprovado = 0.0;
         boolean encerradoPorEmergencia = false;
 
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 1; i <= limiteTransacoes; i++) {
 
-            System.out.print("Transação " + i + "/10 - informe o valor (0 para pular, -999 para encerrar lote): ");
+            System.out.print("Transação " + i + "/" + limiteTransacoes + " - informe o valor (0 para pular, -999 para encerrar lote): ");
             double valor = sc.nextDouble();
 
             if (valor == -999.0) {
                 System.out.println("O lote foi encerrado manualmente pelo operador!");
                 break;
-            }
-
-            if (valor == 0.0) {
+            } else if (valor == 0.0) {
                 ignoradasZero++;
                 System.out.println("Transação ignorada!");
                 continue;
-            }
-
-            if (valor < 0.0) {
+            } else if (valor < 0.0) {
                 falhasInvalidas++;
+
+                if (falhasInvalidas == 3) {
+                    encerradoPorEmergencia = true;
+                    break;
+                }
+
                 System.out.println("Erro!");
                 continue;
-            }
-
-            if (falhasInvalidas == 3) {
-                encerradoPorEmergencia = true;
-                System.out.println("Bloqueio por excesso de transações inválidas");
-                break;
-            }
-
-            if (valor > 0.0) {
+            } else if (valor > 0.0) {
                 processadasOk++;
                 totalAprovado += valor;
             }
 
-            if (totalAprovado > 5000.0) {
+            if (totalAprovado >= 5000.0) {
                 System.out.println("Teto atingido!");
                 break;
             }
         }
+
+        System.out.println("\n===== RELATÓRIO FINAL =====");
+        System.out.println("Transações aprovadas: " + processadasOk);
+        System.out.println("Transações zeradas ignoradas: " + ignoradasZero);
+        System.out.println("Transações inválidas registradas: " + falhasInvalidas);
+        System.out.printf("Total aprovado: R$ %.2f%n", totalAprovado);
+        System.out.println("Status por encerramento: " + encerradoPorEmergencia);
 
         sc.close();
     }
